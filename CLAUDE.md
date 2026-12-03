@@ -5,7 +5,7 @@ Lanternfish (project 007): macOS menu bar app showing Claude, Codex and Gemini (
 ## Commands
 ```bash
 .venv/bin/pytest -q              # tests (fixtures in tests/fixtures, no network)
-.venv/bin/lanternfish            # print usage once
+.venv/bin/lanternfish            # print usage once (--json for the snapshot shape)
 .venv/bin/python -m lanternfish  # run the menu bar app
 ./macos/build.sh                 # (re)install /Applications/Lanternfish.app; needed only when macos/ changes
 ```
@@ -18,6 +18,7 @@ Lanternfish (project 007): macOS menu bar app showing Claude, Codex and Gemini (
 - `alerts.py` — one notification per window at 20/10/5/0% left, plus one on reset if it had run low (a reset time over an hour later means a new window; endpoints jitter it), remembered across restarts in `alerts.json`; `login.py` — Start at Login via a LaunchAgent that runs `open -a`.
 - `assets/logo.svg` is the source of the app icon: `swift macos/make_icon.swift assets/logo.svg macos/AppIcon.icns`, then `./macos/build.sh`.
 - `macos/` — C launcher that embeds the venv's Python (same approach as Archerfish), Info.plist, build.sh.
+- `snapshot.py` — usage as versioned JSON (`version: 1`); the app rewrites `usage.json` atomically after each fetch (after `keep_last_good`), `lanternfish --json` prints the same shape. It is the only data source for the planned VS Code extension, which must not call the endpoints itself. Add keys freely; bump `VERSION` only when changing or removing one.
 - `format.py` — all user-visible text (percentages are shown as what is left); `views.py` — custom NSView menu rows drawn as one card per provider (each row draws its slice of the card; header with a Simple Icons logo from `icons/` tinted by `BRANDS`, compact window rows whose bars use the brand color until 20% left, then orange/red; a `Window.group` gets a subtitle and dimmed bars); `panel.py` — floating non-activating panel with the same rows, toggled by ⌃⌥L via `hotkey.py` (Carbon `RegisterEventHotKey` through ctypes, no Accessibility permission); `app.py` — rumps UI only (fetches on a worker thread, applies results on the main thread).
 
 ## Rules
