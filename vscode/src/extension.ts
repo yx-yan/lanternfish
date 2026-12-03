@@ -14,7 +14,7 @@ import { Snapshot, SnapshotProvider, level, snapshotOf, statusText, tooltip } fr
 import {
   APP_SNAPSHOT, cached, claudeDir, codexDir, fetchClaudeOAuth, fetchCodex, findCodex, readAppSnapshot, readJson,
 } from "./sources";
-import { SCRIPT_NAME, connect, disconnect, isConnected } from "./statusLineSetup";
+import { SCRIPT_NAME, connect, disconnect, isConnected, isConnectedTo } from "./statusLineSetup";
 
 const TICK_MS = 60 * 1000;                     // re-read files, redraw countdowns
 const REFRESH_MS = 5 * 60 * 1000 - 30 * 1000;  // network fetches, shared by all windows
@@ -156,7 +156,7 @@ async function connectClaude(): Promise<void> {
       return;
     }
   }
-  if (isConnected(settings)) {
+  if (isConnectedTo(settings, path.join(storage, SCRIPT_NAME))) {
     vscode.window.showInformationMessage("Claude Code is already connected to Lanternfish.");
     return;
   }

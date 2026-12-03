@@ -1,5 +1,5 @@
 {
-  "name": "lanternfish",
+  "name": "lanternfish-usage",
   "displayName": "Lanternfish: Claude & Codex Usage Limits",
   "description": "Your Claude Code and Codex 5-hour and weekly limits in the status bar, from official sources.",
   "version": "0.2.0",
