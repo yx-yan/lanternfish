@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/macOS-menu%20bar-14213D" alt="macOS menu bar">
   <img src="https://img.shields.io/badge/Python-3.12-14213D" alt="Python 3.12">
   <img src="https://img.shields.io/badge/project-007-FFB020" alt="Project 007">
+  <a href="https://marketplace.visualstudio.com/items?itemName=yx-yan.lanternfish-usage"><img src="https://img.shields.io/badge/VS%20Code-Marketplace-14213D" alt="VS Code Marketplace"></a>
 </p>
 
 ```
@@ -59,7 +60,7 @@ Turn on *Start at Login* from the menu (it adds `~/Library/LaunchAgents/com.yuxu
 Logs go to `~/Library/Logs/Lanternfish.log`.
 After every refresh the app also writes the usage to `~/Library/Application Support/Lanternfish/usage.json` (same shape as `--json`), for other tools to show.
 
-**In VS Code:** the extension in [`vscode/`](vscode/) shows Claude and Codex limits in the status bar. While this app runs it shows the app's numbers and sends no requests; on its own (any OS) it uses official channels: `codex app-server` for Codex and Claude Code's status line for Claude.
+**In VS Code:** [Lanternfish: Claude & Codex Usage Limits](https://marketplace.visualstudio.com/items?itemName=yx-yan.lanternfish-usage) on the Visual Studio Marketplace (source in [`vscode/`](vscode/)) shows Claude and Codex limits in the status bar. While this app runs it shows the app's numbers and sends no requests; on its own (any OS) it uses official channels: `codex app-server` for Codex and Claude Code's status line for Claude.
 
 ## How it works
 
