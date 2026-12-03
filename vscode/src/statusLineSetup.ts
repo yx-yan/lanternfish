@@ -14,8 +14,14 @@ function quote(value: string): string {
   return `"${value}"`;
 }
 
+/** Connected to this script path (not an older install's, e.g. under a previous extension id). */
+export function isConnectedTo(settings: any, script: string): boolean {
+  return isConnected(settings) && settings.statusLine.command.includes(quote(script));
+}
+
 export function connect(settings: any, node: string, script: string, out: string): any {
-  if (isConnected(settings)) return settings;
+  if (isConnectedTo(settings, script)) return settings;
+  if (isConnected(settings)) settings = disconnect(settings);   // repoint, keeping the wrapped status line
   const previous = settings?.statusLine;
   let command = `${quote(node)} ${quote(script)} --out ${quote(out)}`;
   if (previous && typeof previous === "object") {

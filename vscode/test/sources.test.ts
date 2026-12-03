@@ -72,7 +72,10 @@ test("connect wraps the old status line and disconnect restores it", () => {
   assert.equal(connected.theme, "dark");
   assert.equal(connected.statusLine.padding, 1);
   assert.match(connected.statusLine.command, /^"\/usr\/bin\/node" "\/s\/lanternfish-statusline.js" --out "\/s\/out.json" --wrap /);
-  assert.deepEqual(connect(connected, "a", "b", "c"), connected);            // idempotent
+  assert.deepEqual(connect(connected, "a", "/s/lanternfish-statusline.js", "c"), connected);   // idempotent
+  const moved = connect(connected, "/usr/bin/node", "/t/lanternfish-statusline.js", "/t/out.json");   // new install path
+  assert.match(moved.statusLine.command, /"\/t\/lanternfish-statusline.js" --out "\/t\/out.json" --wrap /);
+  assert.deepEqual(disconnect(moved), old);
   assert.deepEqual(disconnect(connected), old);
   const none = connect({}, "/usr/bin/node", "/s/lanternfish-statusline.js", "/s/out.json");
   assert.deepEqual(disconnect(none), {});
