@@ -107,7 +107,7 @@ async function claudeCard(now: Date, maxAge: number): Promise<SnapshotProvider |
   if (!fs.existsSync(claudeDir())) return null;   // no Claude Code here
   const connected = isConnected(readJson(claudeSettings()));
   return card("Claude", "C", {
-    error: connected ? "waiting for Claude Code's next reply" : "not connected; run Lanternfish: Connect Claude Code",
+    error: connected ? "updates when you use Claude Code in a terminal" : "not connected; run Lanternfish: Connect Claude Code",
   });
 }
 
@@ -176,7 +176,7 @@ async function connectClaude(): Promise<void> {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + "\n");
   vscode.window.showInformationMessage(
-    "Claude Code connected. Limits appear after its next reply (Pro, Max and Ultra plans report them).");
+    "Claude Code connected. Limits appear after its next reply in a terminal (Pro, Max and Ultra plans report them; the VS Code panel does not run status lines).");
   update(false);
 }
 
