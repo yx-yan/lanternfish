@@ -59,6 +59,8 @@ Turn on *Start at Login* from the menu (it adds `~/Library/LaunchAgents/com.yuxu
 Logs go to `~/Library/Logs/Lanternfish.log`.
 After every refresh the app also writes the usage to `~/Library/Application Support/Lanternfish/usage.json` (same shape as `--json`), for other tools to show.
 
+**In VS Code:** the extension in [`vscode/`](vscode/) shows the same numbers in the status bar, read from that file (it sends no requests of its own).
+
 ## How it works
 
 | Source | Credential | Endpoint |
