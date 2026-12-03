@@ -2,7 +2,7 @@
 
 **Your Claude Code and Codex usage limits in the status bar, so you see them while you code.**
 
-Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=yx-yan.lanternfish-usage), or run `code --install-extension yx-yan.lanternfish-usage`.
+Install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=yx-yan.lanternfish-usage) or [Open VSX](https://open-vsx.org/extension/yx-yan/lanternfish-usage) (Cursor, VSCodium and other VS Code forks), or run `code --install-extension yx-yan.lanternfish-usage`.
 
 ```text
 $(pulse) C 84% · X 42%
