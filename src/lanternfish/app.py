@@ -8,7 +8,7 @@ from datetime import datetime
 
 import rumps
 
-from . import hotkey, keychain, login, single
+from . import hotkey, keychain, login, single, snapshot
 from .alerts import STATE_FILE, AlertTracker
 from .format import HOTKEY, title, updated_line
 from .panel import UsagePanel
@@ -82,6 +82,10 @@ class LanternfishApp(rumps.App):
             self._usages = usages
             self._updated = datetime.now()
             self._retry.update(usages, time.monotonic())
+            try:
+                snapshot.write(usages, self._updated)
+            except OSError as exc:
+                print(f"snapshot write failed: {exc}")
             for alert_title, message in self._alerts.check(usages):
                 notify(alert_title, message)
         # Redraw when new data arrives, and once a minute so the countdowns stay current.

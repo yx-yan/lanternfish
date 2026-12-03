@@ -49,6 +49,7 @@ You need macOS, Python 3.12, and at least one of [Claude Code](https://claude.co
 python3.12 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 .venv/bin/lanternfish          # print usage once in the terminal
+.venv/bin/lanternfish --json   # the same as JSON
 .venv/bin/python -m lanternfish  # start the menu bar app from the terminal
 ./macos/build.sh                 # install /Applications/Lanternfish.app
 ```
@@ -56,6 +57,7 @@ python3.12 -m venv .venv
 The app runs the code in this checkout, so pulling changes only needs a restart, not a rebuild.
 Turn on *Start at Login* from the menu (it adds `~/Library/LaunchAgents/com.yuxuanyan.lanternfish.plist`).
 Logs go to `~/Library/Logs/Lanternfish.log`.
+After every refresh the app also writes the usage to `~/Library/Application Support/Lanternfish/usage.json` (same shape as `--json`), for other tools to show.
 
 ## How it works
 
