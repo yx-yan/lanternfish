@@ -1,18 +1,24 @@
 {
   "name": "lanternfish",
-  "displayName": "Lanternfish",
-  "description": "Claude, Codex and Gemini usage limits in the status bar, read from the Lanternfish menu bar app.",
-  "version": "0.1.0",
+  "displayName": "Lanternfish: Claude & Codex Usage Limits",
+  "description": "Your Claude Code and Codex 5-hour and weekly limits in the status bar, from official sources.",
+  "version": "0.2.0",
   "publisher": "yx-yan",
   "license": "MIT",
+  "icon": "icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/yx-yan/lanternfish"
   },
+  "homepage": "https://github.com/yx-yan/lanternfish/tree/main/vscode",
+  "bugs": {
+    "url": "https://github.com/yx-yan/lanternfish/issues"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
-  "categories": ["Other"],
+  "categories": ["Other", "Visualization"],
+  "keywords": ["claude", "claude code", "codex", "usage", "rate limit", "quota", "status bar"],
   "activationEvents": ["onStartupFinished"],
   "main": "./out/src/extension.js",
   "contributes": {
@@ -20,15 +26,28 @@
       {
         "command": "lanternfish.refresh",
         "title": "Lanternfish: Refresh Usage"
+      },
+      {
+        "command": "lanternfish.connectClaude",
+        "title": "Lanternfish: Connect Claude Code"
+      },
+      {
+        "command": "lanternfish.disconnectClaude",
+        "title": "Lanternfish: Disconnect Claude Code"
       }
     ],
     "configuration": {
       "title": "Lanternfish",
       "properties": {
-        "lanternfish.command": {
+        "lanternfish.codexPath": {
           "type": "string",
           "default": "",
-          "description": "Path to the lanternfish CLI (e.g. ~/Documents/GitHub/lanternfish/.venv/bin/lanternfish). Used only when the menu bar app has not written usage for 15 minutes; empty means never."
+          "markdownDescription": "Path to the `codex` binary. Empty means `codex` on PATH, else the copy bundled with the OpenAI Codex extension or the ChatGPT app."
+        },
+        "lanternfish.claude.useOAuthToken": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Read Claude Code's sign-in token and ask Anthropic's unofficial usage endpoint every 5 minutes, instead of waiting for Claude Code's status line. **Anthropic's terms reserve Pro/Max sign-in tokens for Claude Code and Claude.ai; turning this on is your own choice and risk.** The token is only sent to `api.anthropic.com`."
         }
       }
     }

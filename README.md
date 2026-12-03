@@ -59,7 +59,7 @@ Turn on *Start at Login* from the menu (it adds `~/Library/LaunchAgents/com.yuxu
 Logs go to `~/Library/Logs/Lanternfish.log`.
 After every refresh the app also writes the usage to `~/Library/Application Support/Lanternfish/usage.json` (same shape as `--json`), for other tools to show.
 
-**In VS Code:** the extension in [`vscode/`](vscode/) shows the same numbers in the status bar, read from that file (it sends no requests of its own).
+**In VS Code:** the extension in [`vscode/`](vscode/) shows Claude and Codex limits in the status bar. While this app runs it shows the app's numbers and sends no requests; on its own (any OS) it uses official channels: `codex app-server` for Codex and Claude Code's status line for Claude.
 
 ## How it works
 

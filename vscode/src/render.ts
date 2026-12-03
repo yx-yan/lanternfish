@@ -26,6 +26,7 @@ export interface SnapshotProvider {
   stale_at: string | null;
   windows: SnapshotWindow[];
   money: SnapshotMoney[];
+  note?: string;           // extension only: where the numbers came from, e.g. "from Claude Code 14:03"
 }
 
 export interface Snapshot {
@@ -53,6 +54,18 @@ export function parse(text: string): Snapshot {
 
 export function isStale(snapshot: Snapshot, now: Date): boolean {
   return now.getTime() - new Date(snapshot.updated).getTime() > STALE_MS;
+}
+
+/** Status bar title, as the app writes it: 'C 84% · X 42%', what is left in each first window. */
+export function titleOf(providers: SnapshotProvider[]): string {
+  return providers
+    .filter((p) => p.short !== null)
+    .map((p) => `${p.short} ${p.windows.length ? `${Math.round(p.windows[0].left_percent)}%` : "—"}`)
+    .join(" · ");
+}
+
+export function snapshotOf(providers: SnapshotProvider[], updated: Date): Snapshot {
+  return { version: SUPPORTED_VERSION, updated: updated.toISOString(), title: titleOf(providers), providers };
 }
 
 export function statusText(snapshot: Snapshot | null): string {
@@ -87,7 +100,7 @@ export function bar(left: number): string {
   return "▓".repeat(filled) + "░".repeat(BAR_CELLS - filled);
 }
 
-function hhmm(when: string): string {
+export function hhmm(when: string): string {
   const date = new Date(when);
   return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }
@@ -113,6 +126,7 @@ export function cards(snapshot: Snapshot, now: Date): string {
     const plan = provider.plan ? provider.plan[0].toUpperCase() + provider.plan.slice(1) : "";
     const lines = [plan ? `${provider.name.padEnd(CARD_WIDTH - plan.length)}${plan}` : provider.name];
     if (provider.error) lines.push(errorLine(provider));
+    if (provider.note) lines.push(provider.note);
     let group: string | null = null;
     for (const window of provider.windows) {
       if (window.group !== group) {
